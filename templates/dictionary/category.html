@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{{ category.name }}{% endblock %}
+{% block content %}
+<div class="page-header"><div class="container-xl page-header-inner">
+  <p class="page-header-eyebrow">{% trans "Dictionary" %}</p>
+  <h1 class="page-header-title">{{ category.name }}</h1>
+</div></div>
+<section class="section-pad"><div class="container-xl">
+  <div class="word-cards-grid">{% for word in words %}{% include "partials/word_card.html" %}{% endfor %}</div>
+</div></section>
+{% endblock %}

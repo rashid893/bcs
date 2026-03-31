@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{{ story.title }}{% endblock %}
+{% block content %}
+<div class="page-header"><div class="container-xl page-header-inner">
+  {% if story.category %}<p class="page-header-eyebrow">{{ story.category.name }}</p>{% endif %}
+  <h1 class="page-header-title">{{ story.title }}</h1>
+  {% if story.author_source %}<p class="page-header-desc">{% trans "Source" %}: {{ story.author_source }}</p>{% endif %}
+</div></div>
+<section class="section-pad"><div class="container-xl" style="max-width:800px;">
+  {% if story.image %}<img src="{{ story.image.url }}" alt="{{ story.title }}" style="width:100%;border-radius:var(--r-xl);margin-bottom:2.5rem;">{% endif %}
+  <h3 style="font-family:var(--font-display);font-size:1rem;letter-spacing:.1em;color:var(--clr-muted);margin-bottom:1rem;">{% trans "Brahui Text" %}</h3>
+  <div style="font-family:var(--font-arabic);font-size:1.3rem;line-height:2;direction:rtl;text-align:right;color:var(--clr-ink);margin-bottom:2rem;">{{ story.content_brahui|linebreaks }}</div>
+  {% if story.content_english %}
+  <hr style="border-color:var(--clr-border);margin:2rem 0;">
+  <h3 style="font-family:var(--font-display);font-size:1rem;letter-spacing:.1em;color:var(--clr-muted);margin-bottom:1rem;">{% trans "English Translation" %}</h3>
+  <div style="font-size:1.05rem;line-height:1.9;color:var(--clr-ink-soft);">{{ story.content_english|linebreaks }}</div>
+  {% endif %}
+  {% if story.content_urdu %}
+  <hr style="border-color:var(--clr-border);margin:2rem 0;">
+  <h3 style="font-family:var(--font-display);font-size:1rem;letter-spacing:.1em;color:var(--clr-muted);margin-bottom:1rem;">{% trans "Urdu Translation" %}</h3>
+  <div style="font-family:var(--font-urdu);font-size:1.1rem;line-height:2;direction:rtl;text-align:right;color:var(--clr-ink-soft);">{{ story.content_urdu|linebreaks }}</div>
+  {% endif %}
+</div></section>
+{% endblock %}

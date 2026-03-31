@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Basic Phrases" %}{% endblock %}
+{% block content %}
+<div class="page-header"><div class="container-xl page-header-inner">
+  <p class="page-header-eyebrow">{% trans "Learn" %}</p>
+  <h1 class="page-header-title">{% trans "Basic Brahui Phrases" %}</h1>
+</div></div>
+<section class="section-pad"><div class="container-xl">
+  {% if phrases %}
+  <div class="word-cards-grid">{% for p in phrases %}{% include "partials/word_card.html" with word=p %}{% endfor %}</div>
+  {% else %}
+  <div class="text-center py-5"><i class="fa-solid fa-comments fa-3x text-muted mb-3"></i><p class="text-muted">{% trans "Phrases will be added soon." %}</p></div>
+  {% endif %}
+</div></section>
+{% endblock %}

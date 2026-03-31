@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Word of the Day" %}{% endblock %}
+{% block content %}
+<div class="page-header"><div class="container-xl page-header-inner">
+  <p class="page-header-eyebrow">{% trans "Daily Learning" %}</p>
+  <h1 class="page-header-title">{% trans "Word of the Day" %}</h1>
+</div></div>
+<section class="section-pad"><div class="container-xl" style="max-width:700px;">
+  {% if word %}
+  <div class="word-detail-card">
+    <div class="word-detail-header">
+      <div class="word-detail-brahui">{{ word.word }}</div>
+      {% if word.transliteration %}<p style="color:rgba(255,255,255,.6);font-style:italic;">/ {{ word.transliteration }} /</p>{% endif %}
+    </div>
+    <div class="word-detail-body">
+      <div class="word-detail-row"><span class="word-detail-label">{% trans "English" %}</span><span class="word-detail-value">{{ word.meaning_english }}</span></div>
+      <div class="word-detail-row"><span class="word-detail-label">{% trans "Urdu" %}</span><span class="word-detail-value font-urdu" dir="rtl">{{ word.meaning_urdu }}</span></div>
+      {% if word.example_brahui %}<div class="word-detail-row"><span class="word-detail-label">{% trans "Example" %}</span><span class="word-detail-value" style="font-family:var(--font-arabic);">{{ word.example_brahui }}</span></div>{% endif %}
+    </div>
+  </div>
+  <div class="text-center mt-4"><a href="{{ word.get_absolute_url }}" class="btn-portal-outline">{% trans "Full Entry" %}</a></div>
+  {% else %}
+  <p class="text-center text-muted">{% trans "No word of the day set yet." %}</p>
+  {% endif %}
+</div></section>
+{% endblock %}

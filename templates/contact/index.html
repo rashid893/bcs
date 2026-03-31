@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Contact Us" %}{% endblock %}
+{% block content %}
+<div class="page-header"><div class="container-xl page-header-inner">
+  <p class="page-header-eyebrow">{% trans "Get in Touch" %}</p>
+  <h1 class="page-header-title">{% trans "Contact Us" %}</h1>
+</div></div>
+<section class="section-pad"><div class="container-xl">
+  <div class="row g-5">
+    <div class="col-lg-7">
+      <div style="background:#fff;border:1px solid var(--clr-border);border-radius:var(--r-xl);padding:2.5rem;box-shadow:var(--shadow-md);">
+        <h2 style="font-size:1.4rem;color:var(--clr-indigo-dark);margin-bottom:1.5rem;">{% trans "Send a Message" %}</h2>
+        <form method="post" class="portal-form">
+          {% csrf_token %}
+          <div class="mb-3"><label class="form-label">{% trans "Your Name" %}</label>{{ form.name }}</div>
+          <div class="mb-3"><label class="form-label">{% trans "Email" %}</label>{{ form.email }}</div>
+          <div class="mb-3"><label class="form-label">{% trans "Subject" %}</label>{{ form.subject }}</div>
+          <div class="mb-3"><label class="form-label">{% trans "Message" %}</label>{{ form.message }}</div>
+          <button type="submit" class="btn-portal-primary">{% trans "Send Message" %} <i class="fa-solid fa-paper-plane ms-2"></i></button>
+        </form>
+      </div>
+    </div>
+    <div class="col-lg-5">
+      <div style="background:var(--clr-indigo-dark);border-radius:var(--r-xl);padding:2.5rem;color:#fff;">
+        <h3 style="font-size:1.2rem;margin-bottom:1.5rem;">{% trans "Contact Information" %}</h3>
+        {% if site_settings and site_settings.contact_email %}
+        <div style="display:flex;align-items:center;gap:.75rem;margin-bottom:1rem;color:rgba(255,255,255,.75);">
+          <i class="fa-solid fa-envelope" style="color:var(--clr-gold-light);"></i>
+          <a href="mailto:{{ site_settings.contact_email }}" style="color:inherit;">{{ site_settings.contact_email }}</a>
+        </div>
+        {% endif %}
+      </div>
+      {% if faqs %}
+      <div style="margin-top:2rem;">
+        <h3 style="font-size:1.1rem;color:var(--clr-indigo-dark);margin-bottom:1rem;">{% trans "Frequently Asked Questions" %}</h3>
+        {% for faq in faqs %}
+        <div style="border:1px solid var(--clr-border);border-radius:var(--r-lg);padding:1rem 1.25rem;margin-bottom:.75rem;background:#fff;">
+          <p style="font-weight:600;color:var(--clr-indigo-dark);margin-bottom:.4rem;font-size:.95rem;">{{ faq.question }}</p>
+          <p style="font-size:.88rem;color:var(--clr-muted);">{{ faq.answer }}</p>
+        </div>
+        {% endfor %}
+      </div>
+      {% endif %}
+    </div>
+  </div>
+</div></section>
+{% endblock %}

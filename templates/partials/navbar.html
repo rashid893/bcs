@@ -1,0 +1,109 @@
+{% load i18n %}
+<nav class="portal-nav" id="portalNav">
+  <div class="container-xl">
+    <div class="nav-inner">
+      <a href="{% url 'core:home' %}" class="nav-logo">
+        <div class="nav-logo-text">
+          <span class="logo-primary">بَرَاہوی</span>
+          <span class="logo-secondary">PORTAL</span>
+        </div>
+      </a>
+
+      <ul class="nav-menu" id="navMenu">
+        <li class="nav-item"><a href="{% url 'core:home' %}" class="nav-link">{% trans "Home" %}</a></li>
+        <li class="nav-item has-dropdown">
+          <a href="{% url 'dictionary:index' %}" class="nav-link">{% trans "Dictionary" %} <i class="fa-solid fa-chevron-down nav-arrow"></i></a>
+          <div class="nav-dropdown mega-dropdown">
+            <div class="mega-grid">
+              <div class="mega-col">
+                <h6 class="mega-heading">{% trans "Explore" %}</h6>
+                <a href="{% url 'dictionary:index' %}" class="mega-link"><i class="fa-solid fa-book-open me-2"></i>{% trans "All Words" %}</a>
+                <a href="{% url 'dictionary:alphabetical' %}" class="mega-link"><i class="fa-solid fa-list-ol me-2"></i>{% trans "A–Z Listing" %}</a>
+                <a href="{% url 'dictionary:word_of_day' %}" class="mega-link"><i class="fa-solid fa-star me-2"></i>{% trans "Word of the Day" %}</a>
+              </div>
+              <div class="mega-col">
+                <h6 class="mega-heading">{% trans "Learn" %}</h6>
+                <a href="{% url 'dictionary:alphabet' %}" class="mega-link"><i class="fa-solid fa-graduation-cap me-2"></i>{% trans "Alphabet Guide" %}</a>
+                <a href="{% url 'dictionary:phrases' %}" class="mega-link"><i class="fa-solid fa-comments me-2"></i>{% trans "Basic Phrases" %}</a>
+              </div>
+            </div>
+          </div>
+        </li>
+        <li class="nav-item has-dropdown">
+          <a href="{% url 'culture:index' %}" class="nav-link">{% trans "Culture" %} <i class="fa-solid fa-chevron-down nav-arrow"></i></a>
+          <div class="nav-dropdown">
+            <a href="{% url 'culture:index' %}" class="dropdown-link"><i class="fa-solid fa-mosque me-2"></i>{% trans "Heritage" %}</a>
+            <a href="{% url 'gallery:index' %}" class="dropdown-link"><i class="fa-solid fa-images me-2"></i>{% trans "Gallery" %}</a>
+            <a href="{% url 'foods:index' %}" class="dropdown-link"><i class="fa-solid fa-utensils me-2"></i>{% trans "Traditional Foods" %}</a>
+          </div>
+        </li>
+        <li class="nav-item has-dropdown">
+          <a href="{% url 'stories:index' %}" class="nav-link">{% trans "Literature" %} <i class="fa-solid fa-chevron-down nav-arrow"></i></a>
+          <div class="nav-dropdown">
+            <a href="{% url 'stories:index' %}" class="dropdown-link"><i class="fa-solid fa-book me-2"></i>{% trans "Stories & Folklore" %}</a>
+            <a href="{% url 'stories:proverbs' %}" class="dropdown-link"><i class="fa-solid fa-quote-left me-2"></i>{% trans "Proverbs" %}</a>
+          </div>
+        </li>
+        <li class="nav-item"><a href="{% url 'blog:index' %}" class="nav-link">{% trans "Blog" %}</a></li>
+        <li class="nav-item"><a href="{% url 'contact:index' %}" class="nav-link">{% trans "Contact" %}</a></li>
+      </ul>
+
+      <div class="nav-controls">
+        <button class="nav-icon-btn" id="searchToggle" aria-label="Search"><i class="fa-solid fa-magnifying-glass"></i></button>
+
+        <div class="lang-switcher">
+          {% get_current_language as CURRENT_LANG %}
+          <button class="lang-btn" id="langBtn">
+            <i class="fa-solid fa-globe"></i>
+            <span class="lang-label">{% if CURRENT_LANG == 'ur' %}اردو{% elif CURRENT_LANG == 'brh' %}براہوی{% else %}EN{% endif %}</span>
+            <i class="fa-solid fa-chevron-down nav-arrow"></i>
+          </button>
+          <div class="lang-dropdown" id="langDropdown">
+            <form action="{% url 'set_language' %}" method="post">
+              {% csrf_token %}
+              <input type="hidden" name="next" value="{{ request.path }}">
+              <button type="submit" name="language" value="en"  class="lang-option {% if CURRENT_LANG == 'en' %}active{% endif %}">🇬🇧 English</button>
+              <button type="submit" name="language" value="ur"  class="lang-option {% if CURRENT_LANG == 'ur' %}active{% endif %}">🇵🇰 اردو</button>
+              <button type="submit" name="language" value="brh" class="lang-option {% if CURRENT_LANG == 'brh' %}active{% endif %}">✦ براہوی</button>
+            </form>
+          </div>
+        </div>
+
+        {% if user.is_authenticated %}
+        <div class="nav-user-menu">
+          <button class="nav-icon-btn user-btn" id="userMenuBtn"><i class="fa-solid fa-circle-user"></i></button>
+          <div class="user-dropdown" id="userDropdown">
+            <div class="user-info">
+              <strong>{{ user.get_full_name|default:user.username }}</strong>
+              <small>{{ user.email }}</small>
+            </div>
+            <a href="{% url 'accounts:profile' %}" class="dropdown-link"><i class="fa-solid fa-user me-2"></i>{% trans "Profile" %}</a>
+            {% if user.is_staff %}<a href="{% url 'admin:index' %}" class="dropdown-link"><i class="fa-solid fa-gauge me-2"></i>{% trans "Admin" %}</a>{% endif %}
+            <form action="{% url 'accounts:logout' %}" method="post">
+              {% csrf_token %}
+              <button type="submit" class="dropdown-link" style="width:100%;text-align:left;color:var(--clr-terracotta);"><i class="fa-solid fa-right-from-bracket me-2"></i>{% trans "Logout" %}</button>
+            </form>
+          </div>
+        </div>
+        {% else %}
+        <a href="{% url 'accounts:login' %}" class="nav-cta">{% trans "Sign In" %}</a>
+        {% endif %}
+
+        <button class="hamburger" id="hamburger" aria-label="Menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="global-search-bar" id="globalSearchBar">
+    <div class="container-xl">
+      <form action="{% url 'core:search' %}" method="get" class="global-search-form">
+        <i class="fa-solid fa-magnifying-glass search-icon"></i>
+        <input type="search" name="q" class="global-search-input" placeholder="{% trans 'Search words, foods, stories, culture...' %}" value="{{ request.GET.q }}" autofocus>
+        <button type="submit" class="search-submit-btn">{% trans "Search" %}</button>
+        <button type="button" class="search-close-btn" id="searchClose"><i class="fa-solid fa-xmark"></i></button>
+      </form>
+    </div>
+  </div>
+</nav>

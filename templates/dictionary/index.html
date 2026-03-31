@@ -1,0 +1,169 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Dictionary" %}{% endblock %}
+{% block nav_dict %}active{% endblock %}
+
+{% block breadcrumb %}
+<div class="portal-breadcrumb">
+  <div class="container-xl">
+    <ol class="breadcrumb">
+      <li class="breadcrumb-item"><a href="{% url 'core:home' %}">{% trans "Home" %}</a></li>
+      <li class="breadcrumb-item active">{% trans "Dictionary" %}</li>
+    </ol>
+  </div>
+</div>
+{% endblock %}
+
+{% block content %}
+
+{# ── Search Header ─────────────────────────────────────── #}
+<section class="dict-search-section">
+  <div class="container-xl">
+    <div class="dict-search-form-wrap">
+      <h1 class="dict-search-title">{% trans "Brahui Dictionary" %}</h1>
+      <form method="get" action="" class="dict-search-bar">
+        <input type="search" name="q" id="dictSearchInput"
+               class="dict-search-input"
+               placeholder="{% trans 'Search Brahui, Urdu, or English...' %}"
+               value="{{ query }}" autocomplete="off">
+        <button type="submit" class="dict-search-btn">
+          <i class="fa-solid fa-magnifying-glass me-2"></i>{% trans "Search" %}
+        </button>
+      </form>
+      <div id="dictSuggestBox" class="dict-suggest-box" hidden></div>
+
+      {# Alphabet Filter #}
+      <div class="filter-pills mt-4">
+        <a href="?" class="filter-pill {% if not active_letter %}active{% endif %}">{% trans "All" %}</a>
+        {% for letter in alphabet %}
+          <a href="?letter={{ letter }}" class="filter-pill {% if active_letter == letter %}active{% endif %}">{{ letter }}</a>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</section>
+
+{# ── Category Filter ─────────────────────────────────────── #}
+<section class="section-pad">
+  <div class="container-xl">
+
+    {% if categories %}
+      <div class="filter-pills mb-5">
+        <a href="?{% if query %}q={{ query }}&{% endif %}" class="filter-pill {% if not active_cat %}active{% endif %}">
+          {% trans "All Categories" %}
+        </a>
+        {% for cat in categories %}
+          <a href="?{% if query %}q={{ query }}&{% endif %}category={{ cat.slug }}"
+             class="filter-pill {% if active_cat == cat.slug %}active{% endif %}">
+            {% if cat.icon %}<i class="{{ cat.icon }} me-1"></i>{% endif %}
+            {{ cat.name }}
+          </a>
+        {% endfor %}
+      </div>
+    {% endif %}
+
+    {# Results info #}
+    <div class="d-flex align-items-center justify-content-between mb-4">
+      <p class="text-muted mb-0" style="font-size:.9rem;">
+        {% if query %}
+          {% blocktrans with count=page_obj.paginator.count q=query %}
+            {{ count }} results for "{{ q }}"
+          {% endblocktrans %}
+        {% else %}
+          {% blocktrans with count=page_obj.paginator.count %}{{ count }} words{% endblocktrans %}
+        {% endif %}
+      </p>
+    </div>
+
+    {# Word Grid #}
+    {% if words %}
+      <div class="word-cards-grid">
+        {% for word in words %}
+          {% include "partials/word_card.html" with word=word %}
+        {% endfor %}
+      </div>
+
+      {# Pagination #}
+      {% if page_obj.has_other_pages %}
+        <nav class="mt-5 d-flex justify-content-center">
+          <ul class="pagination portal-pagination">
+            {% if page_obj.has_previous %}
+              <li class="page-item">
+                <a class="page-link" href="?page={{ page_obj.previous_page_number }}{% if query %}&q={{ query }}{% endif %}{% if active_cat %}&category={{ active_cat }}{% endif %}">
+                  <i class="fa-solid fa-chevron-left"></i>
+                </a>
+              </li>
+            {% endif %}
+            {% for num in page_obj.paginator.page_range %}
+              <li class="page-item {% if page_obj.number == num %}active{% endif %}">
+                <a class="page-link" href="?page={{ num }}{% if query %}&q={{ query }}{% endif %}{% if active_cat %}&category={{ active_cat }}{% endif %}">
+                  {{ num }}
+                </a>
+              </li>
+            {% endfor %}
+            {% if page_obj.has_next %}
+              <li class="page-item">
+                <a class="page-link" href="?page={{ page_obj.next_page_number }}{% if query %}&q={{ query }}{% endif %}{% if active_cat %}&category={{ active_cat }}{% endif %}">
+                  <i class="fa-solid fa-chevron-right"></i>
+                </a>
+              </li>
+            {% endif %}
+          </ul>
+        </nav>
+      {% endif %}
+
+    {% else %}
+      <div class="empty-state text-center py-5">
+        <i class="fa-solid fa-book-open fa-3x text-muted mb-3"></i>
+        <h4 class="text-muted">{% trans "No words found" %}</h4>
+        <p class="text-muted">{% trans "Try a different search term or browse all categories." %}</p>
+        <a href="{% url 'dictionary:index' %}" class="btn-portal-outline mt-3">
+          {% trans "Browse All Words" %}
+        </a>
+      </div>
+    {% endif %}
+
+  </div>
+</section>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+  .dict-suggest-box {
+    background: #fff;
+    border: 1px solid var(--clr-border);
+    border-radius: var(--r-lg);
+    box-shadow: var(--shadow-lg);
+    margin-top: .5rem;
+    overflow: hidden;
+    text-align: left;
+  }
+  .suggest-item {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: .7rem 1.2rem;
+    transition: background var(--t-fast);
+    gap: 1rem;
+  }
+  .suggest-item:hover { background: var(--clr-parchment); }
+  .suggest-word    { font-family: var(--font-arabic); font-size: 1.1rem; color: var(--clr-indigo-dark); }
+  .suggest-meaning { font-size: .82rem; color: var(--clr-muted); }
+
+  .portal-pagination .page-link {
+    border: 1px solid var(--clr-border);
+    color: var(--clr-muted);
+    border-radius: var(--r-md) !important;
+    margin: 0 2px;
+    transition: background var(--t-fast), color var(--t-fast);
+  }
+  .portal-pagination .page-item.active .page-link {
+    background: var(--clr-terracotta);
+    border-color: var(--clr-terracotta);
+    color: #fff;
+  }
+  .portal-pagination .page-link:hover {
+    background: var(--clr-parchment);
+    color: var(--clr-terracotta);
+  }
+</style>
+{% endblock %}

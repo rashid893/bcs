@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Alphabet Guide" %}{% endblock %}
+{% block content %}
+<div class="page-header"><div class="container-xl page-header-inner">
+  <p class="page-header-eyebrow">{% trans "Learn" %}</p>
+  <h1 class="page-header-title">{% trans "Brahui Alphabet Guide" %}</h1>
+  <p class="page-header-desc">{% trans "Brahui uses a modified Perso-Arabic script. Below are the letters used in the Brahui writing system." %}</p>
+</div></div>
+<section class="section-pad"><div class="container-xl">
+  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:1rem;">
+    {% for letter in "ا ب پ ت ٹ ث ج چ ح خ د ڈ ذ ر ڑ ز ژ س ش ص ض ط ظ ع غ ف ق ک گ ل م ن ں و ہ ھ ء ی ے"|split:" " %}
+    <div style="background:#fff;border:1px solid var(--clr-border);border-radius:var(--r-lg);padding:1.5rem 1rem;text-align:center;">
+      <span style="font-family:var(--font-arabic);font-size:2.5rem;color:var(--clr-indigo-dark);">{{ letter }}</span>
+    </div>
+    {% endfor %}
+  </div>
+  <div class="mt-5 text-center"><a href="{% url 'dictionary:index' %}" class="btn-portal-outline">{% trans "Explore Dictionary" %}</a></div>
+</div></section>
+{% endblock %}

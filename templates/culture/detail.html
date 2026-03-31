@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{{ article.title }}{% endblock %}
+{% block content %}
+<div class="page-header"><div class="container-xl page-header-inner">
+  {% if article.category %}<p class="page-header-eyebrow">{{ article.category.name }}</p>{% endif %}
+  <h1 class="page-header-title">{{ article.title }}</h1>
+</div></div>
+<section class="section-pad"><div class="container-xl" style="max-width:800px;">
+  {% if article.image %}<img src="{{ article.image.url }}" alt="{{ article.title }}" style="width:100%;border-radius:var(--r-xl);margin-bottom:2.5rem;box-shadow:var(--shadow-md);">{% endif %}
+  <div style="font-size:1.05rem;line-height:1.9;color:var(--clr-ink-soft);">{{ article.content|linebreaks }}</div>
+  {% if related %}
+  <hr style="margin:3rem 0;border-color:var(--clr-border);">
+  <h3 style="font-size:1.1rem;color:var(--clr-indigo-dark);margin-bottom:1.5rem;">{% trans "Related Articles" %}</h3>
+  <div class="blog-cards-grid">{% for a in related %}<div class="blog-card"><div class="blog-card-body"><h3 class="blog-card-title"><a href="{{ a.get_absolute_url }}" style="color:inherit;">{{ a.title }}</a></h3><p class="blog-card-summary">{{ a.excerpt|truncatewords:15 }}</p></div></div>{% endfor %}</div>
+  {% endif %}
+</div></section>
+{% endblock %}

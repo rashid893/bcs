@@ -1,0 +1,35 @@
+{% comment %}── partials/food_card.html ──{% endcomment %}
+{% load i18n %}
+
+<div class="food-card">
+  <a href="{{ food.get_absolute_url }}" class="food-card-img-wrap">
+    {% if food.image %}
+      <img src="{{ food.image.url }}" alt="{{ food.name_brahui }}" class="food-card-img" loading="lazy">
+    {% else %}
+      <div class="food-card-img-placeholder">
+        <i class="fa-solid fa-utensils"></i>
+      </div>
+    {% endif %}
+    {% if food.is_featured %}
+      <span class="food-featured-badge">{% trans "Featured" %}</span>
+    {% endif %}
+  </a>
+  <div class="food-card-body">
+    <h3 class="food-card-title">{{ food.name_brahui }}</h3>
+    {% if food.name_english %}
+      <p class="food-card-en">{{ food.name_english }}</p>
+    {% endif %}
+    {% if food.region %}
+      <p class="food-card-region">
+        <i class="fa-solid fa-location-dot me-1"></i>{{ food.region }}
+      </p>
+    {% endif %}
+    <p class="food-card-desc">{{ food.description|truncatewords:18 }}</p>
+    <a href="{{ food.get_absolute_url }}" class="food-card-link">
+      {% trans "View Recipe" %} <i class="fa-solid fa-arrow-right ms-1"></i>
+    </a>
+  </div>
+</div>
+
+
+{% comment %}── partials/blog_card.html ──{% endcomment %}

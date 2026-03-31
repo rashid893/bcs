@@ -1,0 +1,24 @@
+{% load i18n %}
+
+<div class="word-card">
+  {% if word.part_of_speech %}
+    <span class="word-pos-badge">{{ word.get_part_of_speech_display }}</span>
+  {% endif %}
+  <a href="{{ word.get_absolute_url }}" class="word-card-inner">
+    <h3 class="word-brahui">{{ word.word }}</h3>
+    {% if word.transliteration %}
+      <p class="word-translit">/ {{ word.transliteration }} /</p>
+    {% endif %}
+    <p class="word-meaning-en">{{ word.meaning_english }}</p>
+    <p class="word-meaning-ur">{{ word.meaning_urdu }}</p>
+    {% if word.category %}
+      <span class="word-category">
+        {% if word.category.icon %}<i class="{{ word.category.icon }} me-1"></i>{% endif %}
+        {{ word.category.name }}
+      </span>
+    {% endif %}
+    {% if word.audio_file %}
+      <span class="word-has-audio"><i class="fa-solid fa-volume-high"></i></span>
+    {% endif %}
+  </a>
+</div>

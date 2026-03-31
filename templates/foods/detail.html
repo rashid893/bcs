@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{{ food.name_brahui }}{% endblock %}
+{% block content %}
+<div class="page-header"><div class="container-xl page-header-inner">
+  <p class="page-header-eyebrow">{% trans "Traditional Foods" %}</p>
+  <h1 class="page-header-title">{{ food.name_brahui }}</h1>
+  {% if food.name_english %}<p class="page-header-desc">{{ food.name_english }}</p>{% endif %}
+</div></div>
+<section class="section-pad"><div class="container-xl">
+  <div class="row g-5">
+    <div class="col-lg-7">
+      {% if food.image %}<img src="{{ food.image.url }}" alt="{{ food.name_brahui }}" style="width:100%;border-radius:var(--r-xl);margin-bottom:2rem;box-shadow:var(--shadow-md);">{% endif %}
+      <h3 style="font-size:1.2rem;color:var(--clr-indigo-dark);margin-bottom:1rem;">{% trans "Description" %}</h3>
+      <p style="color:var(--clr-ink-soft);line-height:1.8;">{{ food.description }}</p>
+      {% if food.significance %}
+      <h3 style="font-size:1.2rem;color:var(--clr-indigo-dark);margin:2rem 0 1rem;">{% trans "Cultural Significance" %}</h3>
+      <p style="color:var(--clr-ink-soft);line-height:1.8;">{{ food.significance }}</p>
+      {% endif %}
+    </div>
+    <div class="col-lg-5">
+      <div style="background:var(--clr-parchment);border-radius:var(--r-xl);padding:2rem;margin-bottom:2rem;">
+        <h3 style="font-size:1.1rem;color:var(--clr-indigo-dark);margin-bottom:1rem;"><i class="fa-solid fa-list me-2 text-muted"></i>{% trans "Ingredients" %}</h3>
+        <div style="white-space:pre-line;color:var(--clr-ink-soft);font-size:.95rem;line-height:1.8;">{{ food.ingredients }}</div>
+      </div>
+      <div style="background:#fff;border:1px solid var(--clr-border);border-radius:var(--r-xl);padding:2rem;">
+        <h3 style="font-size:1.1rem;color:var(--clr-indigo-dark);margin-bottom:1rem;"><i class="fa-solid fa-fire me-2" style="color:var(--clr-terracotta);"></i>{% trans "Recipe" %}</h3>
+        <div style="white-space:pre-line;color:var(--clr-ink-soft);font-size:.95rem;line-height:1.8;">{{ food.recipe }}</div>
+      </div>
+      {% if food.region %}
+      <div style="margin-top:1.5rem;padding:1rem 1.5rem;background:var(--clr-gold-pale);border-radius:var(--r-lg);font-size:.9rem;color:var(--clr-gold);">
+        <i class="fa-solid fa-location-dot me-2"></i>{% trans "Region" %}: {{ food.region }}
+      </div>
+      {% endif %}
+    </div>
+  </div>
+  {% if related %}
+  <h3 style="font-size:1.2rem;color:var(--clr-indigo-dark);margin:3rem 0 1.5rem;">{% trans "Related Foods" %}</h3>
+  <div class="food-cards-grid">{% for f in related %}{% include "partials/food_card.html" with food=f %}{% endfor %}</div>
+  {% endif %}
+</div></section>
+{% endblock %}

@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Search Results" %}{% endblock %}
+{% block content %}
+<div class="page-header">
+  <div class="container-xl page-header-inner">
+    <p class="page-header-eyebrow">{% trans "Search" %}</p>
+    <h1 class="page-header-title">{% trans "Results for" %} "{{ query }}"</h1>
+  </div>
+</div>
+<section class="section-pad">
+  <div class="container-xl">
+    {% if results.words %}
+      <h3 class="mb-3" style="font-size:1.2rem;color:var(--clr-indigo-dark);">{% trans "Dictionary Words" %}</h3>
+      <div class="word-cards-grid mb-5">
+        {% for word in results.words|slice:":8" %}{% include "partials/word_card.html" %}{% endfor %}
+      </div>
+    {% endif %}
+    {% if results.foods %}
+      <h3 class="mb-3" style="font-size:1.2rem;color:var(--clr-indigo-dark);">{% trans "Traditional Foods" %}</h3>
+      <div class="food-cards-grid mb-5">
+        {% for food in results.foods|slice:":6" %}{% include "partials/food_card.html" %}{% endfor %}
+      </div>
+    {% endif %}
+    {% if results.posts %}
+      <h3 class="mb-3" style="font-size:1.2rem;color:var(--clr-indigo-dark);">{% trans "Blog Posts" %}</h3>
+      <div class="blog-cards-grid mb-5">
+        {% for post in results.posts|slice:":6" %}{% include "partials/blog_card.html" %}{% endfor %}
+      </div>
+    {% endif %}
+    {% if results.stories %}
+      <h3 class="mb-3" style="font-size:1.2rem;color:var(--clr-indigo-dark);">{% trans "Stories" %}</h3>
+      <ul class="mb-5">{% for s in results.stories|slice:":6" %}<li><a href="{{ s.get_absolute_url }}" style="color:var(--clr-terracotta);">{{ s.title }}</a></li>{% endfor %}</ul>
+    {% endif %}
+    {% if results.proverbs %}
+      <h3 class="mb-3" style="font-size:1.2rem;color:var(--clr-indigo-dark);">{% trans "Proverbs" %}</h3>
+      <ul>{% for p in results.proverbs|slice:":6" %}<li style="margin-bottom:.5rem;font-family:var(--font-arabic);">{{ p.brahui }} <span style="font-size:.85rem;color:var(--clr-muted);">— {{ p.english }}</span></li>{% endfor %}</ul>
+    {% endif %}
+    {% if not results %}
+      <div class="text-center py-5">
+        <i class="fa-solid fa-magnifying-glass fa-3x text-muted mb-3"></i>
+        <h4 class="text-muted">{% trans "No results found" %}</h4>
+        <p class="text-muted">{% trans "Try different keywords." %}</p>
+      </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

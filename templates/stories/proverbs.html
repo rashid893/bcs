@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Proverbs" %}{% endblock %}
+{% block content %}
+<div class="page-header"><div class="container-xl page-header-inner">
+  <p class="page-header-eyebrow">{% trans "Wisdom" %}</p>
+  <h1 class="page-header-title">{% trans "Brahui Proverbs" %}</h1>
+  <p class="page-header-desc">{% trans "Ancient wisdom passed down through generations." %}</p>
+</div></div>
+<section class="section-pad"><div class="container-xl">
+  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:1.5rem;">
+    {% for p in proverbs %}
+    <div style="background:#fff;border:1px solid var(--clr-border);border-radius:var(--r-xl);padding:2rem;position:relative;overflow:hidden;">
+      <div style="position:absolute;top:1rem;right:1.5rem;font-size:3rem;color:var(--clr-gold-pale);"><i class="fa-solid fa-quote-left"></i></div>
+      <p style="font-family:var(--font-arabic);font-size:1.2rem;color:var(--clr-indigo-dark);margin-bottom:.75rem;line-height:1.7;direction:rtl;text-align:right;">{{ p.brahui }}</p>
+      <p style="font-size:.9rem;color:var(--clr-muted);font-style:italic;margin-bottom:.4rem;">{{ p.english }}</p>
+      <p style="font-family:var(--font-urdu);font-size:.9rem;color:var(--clr-muted);direction:rtl;text-align:right;">{{ p.urdu }}</p>
+      {% if p.meaning %}<p style="font-size:.82rem;color:var(--clr-border-dark);border-top:1px solid var(--clr-border);padding-top:.75rem;margin-top:.75rem;">{{ p.meaning }}</p>{% endif %}
+    </div>
+    {% empty %}<div class="text-center py-5"><p class="text-muted">{% trans "No proverbs yet." %}</p></div>
+    {% endfor %}
+  </div>
+</div></section>
+{% endblock %}

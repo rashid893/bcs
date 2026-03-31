@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Terms & Conditions" %}{% endblock %}
+{% block content %}
+<div class="page-header"><div class="container-xl page-header-inner"><h1 class="page-header-title">{% trans "Terms & Conditions" %}</h1></div></div>
+<section class="section-pad"><div class="container-xl" style="max-width:800px;">
+  <p style="color:var(--clr-muted);margin-bottom:2rem;">{% trans "Last updated" %}: {% now "F j, Y" %}</p>
+  <p style="line-height:1.9;color:var(--clr-ink-soft);margin-bottom:1.5rem;">{% trans "By accessing and using Brahui Portal, you accept and agree to be bound by the terms and provision of this agreement." %}</p>
+  <h3 style="color:var(--clr-indigo-dark);margin-bottom:.75rem;">{% trans "Use License" %}</h3>
+  <p style="line-height:1.9;color:var(--clr-ink-soft);margin-bottom:1.5rem;">{% trans "The content on this portal is provided for educational and cultural preservation purposes. You may use the content for personal, non-commercial use with proper attribution." %}</p>
+  <h3 style="color:var(--clr-indigo-dark);margin-bottom:.75rem;">{% trans "User Contributions" %}</h3>
+  <p style="line-height:1.9;color:var(--clr-ink-soft);">{% trans "If you contribute content to this portal, you grant us a non-exclusive license to use, reproduce, and distribute that content for cultural preservation purposes." %}</p>
+</div></section>
+{% endblock %}

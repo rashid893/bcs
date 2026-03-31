@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Traditional Foods" %}{% endblock %}
+{% block content %}
+<div class="page-header"><div class="container-xl page-header-inner">
+  <p class="page-header-eyebrow">{% trans "Cuisine" %}</p>
+  <h1 class="page-header-title">{% trans "Traditional Brahui Foods" %}</h1>
+  <p class="page-header-desc">{% trans "Authentic recipes and the cultural significance of Brahui cuisine." %}</p>
+</div></div>
+<section class="section-pad"><div class="container-xl">
+  {% if categories %}
+  <div class="filter-pills mb-5">
+    <a href="{% url 'foods:index' %}" class="filter-pill {% if not active_cat %}active{% endif %}">{% trans "All" %}</a>
+    {% for cat in categories %}<a href="{% url 'foods:category' cat.slug %}" class="filter-pill {% if active_cat == cat.slug %}active{% endif %}">{{ cat.name }}</a>{% endfor %}
+  </div>
+  {% endif %}
+  <div class="food-cards-grid">
+    {% for food in foods %}{% include "partials/food_card.html" %}{% endfor %}
+    {% empty %}<div class="text-center py-5"><i class="fa-solid fa-utensils fa-3x text-muted mb-3"></i><p class="text-muted">{% trans "No foods found." %}</p></div>
+  </div>
+</div></section>
+{% endblock %}

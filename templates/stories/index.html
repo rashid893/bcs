@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Stories & Folklore" %}{% endblock %}
+{% block content %}
+<div class="page-header"><div class="container-xl page-header-inner">
+  <p class="page-header-eyebrow">{% trans "Literature" %}</p>
+  <h1 class="page-header-title">{% trans "Brahui Stories & Folklore" %}</h1>
+</div></div>
+<section class="section-pad"><div class="container-xl">
+  <div class="blog-cards-grid">
+    {% for story in stories %}
+    <div class="blog-card">
+      {% if story.image %}<a href="{{ story.get_absolute_url }}" style="display:block;aspect-ratio:16/9;overflow:hidden;"><img src="{{ story.image.url }}" style="width:100%;height:100%;object-fit:cover;" loading="lazy"></a>{% endif %}
+      <div class="blog-card-body">
+        {% if story.category %}<div class="blog-card-meta"><span>{{ story.category.name }}</span></div>{% endif %}
+        <h3 class="blog-card-title"><a href="{{ story.get_absolute_url }}" style="color:inherit;">{{ story.title }}</a></h3>
+        <p class="blog-card-summary" style="font-family:var(--font-arabic);">{{ story.content_brahui|truncatewords:15 }}</p>
+        <a href="{{ story.get_absolute_url }}" class="blog-card-link">{% trans "Read Story" %} <i class="fa-solid fa-arrow-right ms-1"></i></a>
+      </div>
+    </div>
+    {% empty %}<div class="text-center py-5 col-12"><p class="text-muted">{% trans "No stories yet." %}</p></div>
+    {% endfor %}
+  </div>
+  <div class="text-center mt-5"><a href="{% url 'stories:proverbs' %}" class="btn-portal-outline">{% trans "View Proverbs" %}</a></div>
+</div></section>
+{% endblock %}

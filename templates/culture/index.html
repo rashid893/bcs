@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Culture & Heritage" %}{% endblock %}
+{% block content %}
+<div class="page-header"><div class="container-xl page-header-inner">
+  <p class="page-header-eyebrow">{% trans "Heritage" %}</p>
+  <h1 class="page-header-title">{% trans "Brahui Culture & Heritage" %}</h1>
+  <p class="page-header-desc">{% trans "Traditions, history, and the living culture of the Brahui people." %}</p>
+</div></div>
+<section class="section-pad"><div class="container-xl">
+  {% if categories %}
+  <div class="filter-pills mb-5">
+    <a href="{% url 'culture:index' %}" class="filter-pill {% if not active_cat %}active{% endif %}">{% trans "All" %}</a>
+    {% for cat in categories %}<a href="?category={{ cat.slug }}" class="filter-pill {% if active_cat == cat.slug %}active{% endif %}">{{ cat.name }}</a>{% endfor %}
+  </div>
+  {% endif %}
+  <div class="blog-cards-grid">
+    {% for article in articles %}
+    <div class="blog-card">
+      {% if article.image %}<a href="{{ article.get_absolute_url }}" style="display:block;aspect-ratio:16/9;overflow:hidden;"><img src="{{ article.image.url }}" style="width:100%;height:100%;object-fit:cover;" loading="lazy"></a>{% endif %}
+      <div class="blog-card-body">
+        {% if article.category %}<div class="blog-card-meta"><span>{{ article.category.name }}</span></div>{% endif %}
+        <h3 class="blog-card-title"><a href="{{ article.get_absolute_url }}" style="color:inherit;">{{ article.title }}</a></h3>
+        <p class="blog-card-summary">{{ article.excerpt|truncatewords:20 }}</p>
+        <a href="{{ article.get_absolute_url }}" class="blog-card-link">{% trans "Read More" %} <i class="fa-solid fa-arrow-right ms-1"></i></a>
+      </div>
+    </div>
+    {% empty %}<div class="text-center py-5 col-12"><p class="text-muted">{% trans "No articles yet." %}</p></div>
+    {% endfor %}
+  </div>
+</div></section>
+{% endblock %}

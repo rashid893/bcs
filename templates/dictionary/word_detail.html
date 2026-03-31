@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{{ word.word }}{% endblock %}
+{% block breadcrumb %}
+<div class="portal-breadcrumb"><div class="container-xl"><ol class="breadcrumb">
+  <li class="breadcrumb-item"><a href="{% url 'core:home' %}">Home</a></li>
+  <li class="breadcrumb-item"><a href="{% url 'dictionary:index' %}">Dictionary</a></li>
+  <li class="breadcrumb-item active">{{ word.word }}</li>
+</ol></div></div>
+{% endblock %}
+{% block content %}
+<section class="section-pad">
+<div class="container-xl" style="max-width:860px;">
+  <div class="word-detail-card">
+    <div class="word-detail-header">
+      <div class="word-detail-brahui">{{ word.word }}</div>
+      {% if word.transliteration %}<p style="color:rgba(255,255,255,.6);font-style:italic;margin-top:.3rem;">/ {{ word.transliteration }} /</p>{% endif %}
+      {% if word.part_of_speech %}<span style="background:rgba(200,150,60,.2);color:var(--clr-gold-light);padding:.3rem .9rem;border-radius:999px;font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;">{{ word.get_part_of_speech_display }}</span>{% endif %}
+      {% if word.audio_file %}
+      <div class="mt-3">
+        <button class="wod-audio-btn" onclick="new Audio('{{ word.audio_file.url }}').play()">
+          <i class="fa-solid fa-volume-high me-2"></i>{% trans "Pronounce" %}
+        </button>
+      </div>
+      {% endif %}
+    </div>
+    <div class="word-detail-body">
+      <div class="word-detail-row"><span class="word-detail-label">{% trans "English Meaning" %}</span><span class="word-detail-value">{{ word.meaning_english }}</span></div>
+      <div class="word-detail-row"><span class="word-detail-label">{% trans "Urdu Meaning" %}</span><span class="word-detail-value font-urdu" dir="rtl">{{ word.meaning_urdu }}</span></div>
+      {% if word.pronunciation %}<div class="word-detail-row"><span class="word-detail-label">{% trans "Pronunciation" %}</span><span class="word-detail-value">{{ word.pronunciation }}</span></div>{% endif %}
+      {% if word.category %}<div class="word-detail-row"><span class="word-detail-label">{% trans "Category" %}</span><span class="word-detail-value">{{ word.category.name }}</span></div>{% endif %}
+      {% if word.example_brahui %}
+      <div class="word-detail-row"><span class="word-detail-label">{% trans "Example" %}</span>
+        <div class="word-detail-value">
+          <p style="font-family:var(--font-arabic);font-size:1.1rem;">{{ word.example_brahui }}</p>
+          {% if word.example_english %}<p style="font-size:.9rem;color:var(--clr-muted);font-style:italic;">{{ word.example_english }}</p>{% endif %}
+          {% if word.example_urdu %}<p style="font-family:var(--font-urdu);font-size:.9rem;color:var(--clr-muted);" dir="rtl">{{ word.example_urdu }}</p>{% endif %}
+        </div>
+      </div>
+      {% endif %}
+    </div>
+  </div>
+
+  {% if related_words %}
+  <h3 style="font-size:1.2rem;color:var(--clr-indigo-dark);margin:2.5rem 0 1rem;">{% trans "Related Words" %}</h3>
+  <div class="word-cards-grid">
+    {% for w in related_words %}{% include "partials/word_card.html" with word=w %}{% endfor %}
+  </div>
+  {% endif %}
+</div>
+</section>
+{% endblock %}

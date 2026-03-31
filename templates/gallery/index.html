@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Gallery" %}{% endblock %}
+{% block content %}
+<div class="page-header"><div class="container-xl page-header-inner">
+  <p class="page-header-eyebrow">{% trans "Media" %}</p>
+  <h1 class="page-header-title">{% trans "Brahui Heritage Gallery" %}</h1>
+</div></div>
+<section class="section-pad"><div class="container-xl">
+  {% if categories %}
+  <div class="filter-pills mb-5">
+    <a href="{% url 'gallery:index' %}" class="filter-pill {% if not active_cat %}active{% endif %}">{% trans "All" %}</a>
+    {% for cat in categories %}<a href="?category={{ cat.slug }}" class="filter-pill {% if active_cat == cat.slug %}active{% endif %}">{% if cat.icon %}<i class="{{ cat.icon }} me-1"></i>{% endif %}{{ cat.name }}</a>{% endfor %}
+  </div>
+  {% endif %}
+  <div class="gallery-grid">
+    {% for item in items %}
+    <div class="gallery-item" data-src="{% if item.image %}{{ item.image.url }}{% endif %}" data-caption="{{ item.title }}">
+      {% if item.image %}<img src="{{ item.image.url }}" alt="{{ item.title }}" loading="lazy">{% endif %}
+      <div class="gallery-item-overlay">
+        <p class="gallery-item-title">{{ item.title }}</p>
+        {% if item.description %}<p style="font-size:.8rem;color:rgba(255,255,255,.7);margin-top:.25rem;">{{ item.description|truncatewords:10 }}</p>{% endif %}
+      </div>
+    </div>
+    {% empty %}<div class="text-center py-5"><i class="fa-solid fa-images fa-3x text-muted mb-3"></i><p class="text-muted">{% trans "No gallery items yet." %}</p></div>
+    {% endfor %}
+  </div>
+</div></section>
+{% endblock %}

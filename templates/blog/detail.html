@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{{ post.title }}{% endblock %}
+{% block content %}
+<div class="page-header"><div class="container-xl page-header-inner">
+  {% if post.category %}<p class="page-header-eyebrow">{{ post.category.name }}</p>{% endif %}
+  <h1 class="page-header-title" style="font-size:clamp(1.5rem,3vw,2.5rem);">{{ post.title }}</h1>
+  <p class="page-header-desc">
+    {% if post.author %}{% trans "By" %} {{ post.author.get_full_name|default:post.author.username }} · {% endif %}
+    {% if post.published_at %}{{ post.published_at|date:"F j, Y" }}{% endif %}
+  </p>
+</div></div>
+<section class="section-pad"><div class="container-xl" style="max-width:800px;">
+  {% if post.image %}<img src="{{ post.image.url }}" alt="{{ post.title }}" style="width:100%;border-radius:var(--r-xl);margin-bottom:2.5rem;box-shadow:var(--shadow-md);">{% endif %}
+  <div style="font-size:1.05rem;line-height:1.9;color:var(--clr-ink-soft);">{{ post.content|linebreaks }}</div>
+  {% if related %}
+  <hr style="margin:3rem 0;border-color:var(--clr-border);">
+  <h3 style="font-size:1.1rem;color:var(--clr-indigo-dark);margin-bottom:1.5rem;">{% trans "Related Articles" %}</h3>
+  <div class="blog-cards-grid">{% for p in related %}{% include "partials/blog_card.html" with post=p %}{% endfor %}</div>
+  {% endif %}
+</div></section>
+{% endblock %}

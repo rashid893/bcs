@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "About Us" %}{% endblock %}
+{% block content %}
+<div class="page-header"><div class="container-xl page-header-inner">
+  <p class="page-header-eyebrow">{% trans "Our Story" %}</p>
+  <h1 class="page-header-title">{% trans "About Brahui Portal" %}</h1>
+</div></div>
+<section class="section-pad"><div class="container-xl" style="max-width:800px;">
+  <p style="font-size:1.1rem;line-height:1.9;color:var(--clr-ink-soft);margin-bottom:1.5rem;">{% trans "Brahui Portal is a digital platform dedicated to preserving and promoting the Brahui language, culture, and heritage. We believe every language is a treasure of human history, and the Brahui language — one of the world's oldest living Dravidian languages — deserves a permanent digital home." %}</p>
+  <p style="font-size:1.05rem;line-height:1.9;color:var(--clr-ink-soft);margin-bottom:1.5rem;">{% trans "Our mission is to make Brahui language resources accessible to speakers, learners, researchers, and anyone curious about this remarkable culture. From our comprehensive dictionary to traditional recipes, folklore, and cultural heritage articles, we strive to be the most complete Brahui cultural resource online." %}</p>
+  <p style="font-size:1.05rem;line-height:1.9;color:var(--clr-ink-soft);">{% trans "Brahui is spoken primarily in Balochistan, Pakistan, and parts of Afghanistan and Iran by approximately 2.5 million people. As a Dravidian language geographically isolated from its language family by thousands of kilometres, it represents a unique linguistic phenomenon connecting the ancient Indus Valley civilisation to the modern world." %}</p>
+  <div class="text-center mt-5"><a href="{% url 'contact:index' %}" class="btn-portal-primary">{% trans "Contact Us" %}</a></div>
+</div></section>
+{% endblock %}

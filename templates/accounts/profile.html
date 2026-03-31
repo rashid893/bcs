@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% load i18n crispy_forms_tags %}
+{% block title %}{% trans "My Profile" %}{% endblock %}
+{% block content %}
+<div class="page-header"><div class="container-xl page-header-inner">
+  <h1 class="page-header-title">{% trans "My Profile" %}</h1>
+</div></div>
+<section class="section-pad">
+  <div class="container-xl" style="max-width:640px;">
+    <div style="background:#fff;border:1px solid var(--clr-border);border-radius:var(--r-xl);padding:2.5rem;box-shadow:var(--shadow-md);">
+      <form method="post" enctype="multipart/form-data" class="portal-form">
+        {% csrf_token %}
+        {{ form|crispy }}
+        <button type="submit" class="btn-portal-primary mt-3">{% trans "Save Changes" %}</button>
+      </form>
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,286 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% load static %}
+
+{% block title %}{% trans "Home" %}{% endblock %}
+
+{% block content %}
+
+{# ═══════════════════════════════════════════════════════
+   HERO
+═══════════════════════════════════════════════════════ #}
+<section class="hero-section">
+  <div class="hero-bg-pattern"></div>
+  <div class="hero-overlay"></div>
+  <div class="container-xl">
+    <div class="hero-inner">
+      <div class="hero-badge">
+        <i class="fa-solid fa-star-and-crescent me-2"></i>
+        {% trans "Preserving Culture & Language" %}
+      </div>
+      <h1 class="hero-title">
+        <span class="hero-title-brahui">بَرَاہوی</span>
+        <span class="hero-title-divider">·</span>
+        <span class="hero-title-en">{% trans "Language & Culture Portal" %}</span>
+      </h1>
+      <p class="hero-subtitle">
+        {% trans "Discover the richness of the Brahui language — one of the world's oldest living Dravidian languages. Explore words, traditions, folklore, and the living heritage of the Brahui people." %}
+      </p>
+      <div class="hero-actions">
+        <a href="{% url 'dictionary:index' %}" class="btn-hero-primary">
+          <i class="fa-solid fa-book-open me-2"></i>{% trans "Explore Dictionary" %}
+        </a>
+        <a href="{% url 'culture:index' %}" class="btn-hero-secondary">
+          {% trans "Discover Culture" %} <i class="fa-solid fa-arrow-right ms-2"></i>
+        </a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><span class="stat-num">{{ stats.words|default:"500+" }}</span><span class="stat-label">{% trans "Words" %}</span></div>
+        <div class="stat-divider"></div>
+        <div class="stat"><span class="stat-num">{{ stats.foods|default:"80+" }}</span><span class="stat-label">{% trans "Food Recipes" %}</span></div>
+        <div class="stat-divider"></div>
+        <div class="stat"><span class="stat-num">{{ stats.stories|default:"120+" }}</span><span class="stat-label">{% trans "Stories" %}</span></div>
+        <div class="stat-divider"></div>
+        <div class="stat"><span class="stat-num">{{ stats.gallery|default:"300+" }}</span><span class="stat-label">{% trans "Gallery Items" %}</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-scroll-hint">
+    <span>{% trans "Scroll to explore" %}</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+{# ═══════════════════════════════════════════════════════
+   WORD OF THE DAY
+═══════════════════════════════════════════════════════ #}
+{% if word_of_day %}
+<section class="wod-section">
+  <div class="container-xl">
+    <div class="wod-card">
+      <div class="wod-label">
+        <i class="fa-solid fa-star me-2"></i>{% trans "Word of the Day" %}
+      </div>
+      <div class="wod-body">
+        <div class="wod-word">{{ word_of_day.word }}</div>
+        {% if word_of_day.transliteration %}
+          <div class="wod-transliteration">/ {{ word_of_day.transliteration }} /</div>
+        {% endif %}
+        <div class="wod-meanings">
+          <span class="wod-meaning-en">{{ word_of_day.meaning_english }}</span>
+          <span class="wod-sep">·</span>
+          <span class="wod-meaning-ur">{{ word_of_day.meaning_urdu }}</span>
+        </div>
+        {% if word_of_day.example_brahui %}
+          <p class="wod-example">« {{ word_of_day.example_brahui }} »</p>
+        {% endif %}
+        {% if word_of_day.audio_file %}
+          <button class="wod-audio-btn" onclick="new Audio('{{ word_of_day.audio_file.url }}').play()">
+            <i class="fa-solid fa-volume-high me-2"></i>{% trans "Pronounce" %}
+          </button>
+        {% endif %}
+      </div>
+      <a href="{{ word_of_day.get_absolute_url }}" class="wod-link">
+        {% trans "Full Entry" %} <i class="fa-solid fa-arrow-right ms-1"></i>
+      </a>
+    </div>
+  </div>
+</section>
+{% endif %}
+
+{# ═══════════════════════════════════════════════════════
+   FEATURES GRID
+═══════════════════════════════════════════════════════ #}
+<section class="features-section section-pad">
+  <div class="container-xl">
+    <div class="section-header">
+      <span class="section-eyebrow">{% trans "What We Offer" %}</span>
+      <h2 class="section-title">{% trans "Explore Brahui Heritage" %}</h2>
+      <p class="section-sub">{% trans "A comprehensive resource for language learners, researchers, and those who love Brahui culture." %}</p>
+    </div>
+    <div class="features-grid">
+      <a href="{% url 'dictionary:index' %}" class="feature-card feature-card--dict">
+        <div class="feature-icon-wrap"><i class="fa-solid fa-book-open"></i></div>
+        <h3 class="feature-title">{% trans "Dictionary" %}</h3>
+        <p class="feature-desc">{% trans "500+ Brahui words with Urdu & English meanings, pronunciation, and example sentences." %}</p>
+        <span class="feature-arrow"><i class="fa-solid fa-arrow-right"></i></span>
+      </a>
+      <a href="{% url 'culture:index' %}" class="feature-card feature-card--culture">
+        <div class="feature-icon-wrap"><i class="fa-solid fa-mosque"></i></div>
+        <h3 class="feature-title">{% trans "Culture & Heritage" %}</h3>
+        <p class="feature-desc">{% trans "Traditions, festivals, clothing, music, and the rich history of the Brahui people." %}</p>
+        <span class="feature-arrow"><i class="fa-solid fa-arrow-right"></i></span>
+      </a>
+      <a href="{% url 'foods:index' %}" class="feature-card feature-card--food">
+        <div class="feature-icon-wrap"><i class="fa-solid fa-utensils"></i></div>
+        <h3 class="feature-title">{% trans "Traditional Foods" %}</h3>
+        <p class="feature-desc">{% trans "Authentic Brahui recipes with ingredients, preparation methods, and cultural significance." %}</p>
+        <span class="feature-arrow"><i class="fa-solid fa-arrow-right"></i></span>
+      </a>
+      <a href="{% url 'stories:index' %}" class="feature-card feature-card--stories">
+        <div class="feature-icon-wrap"><i class="fa-solid fa-book"></i></div>
+        <h3 class="feature-title">{% trans "Stories & Folklore" %}</h3>
+        <p class="feature-desc">{% trans "Folk tales, oral traditions, poetry, and legends passed down through generations." %}</p>
+        <span class="feature-arrow"><i class="fa-solid fa-arrow-right"></i></span>
+      </a>
+      <a href="{% url 'stories:proverbs' %}" class="feature-card feature-card--proverbs">
+        <div class="feature-icon-wrap"><i class="fa-solid fa-quote-left"></i></div>
+        <h3 class="feature-title">{% trans "Proverbs" %}</h3>
+        <p class="feature-desc">{% trans "Ancient Brahui wisdom in proverbs with translations and explanations." %}</p>
+        <span class="feature-arrow"><i class="fa-solid fa-arrow-right"></i></span>
+      </a>
+      <a href="{% url 'gallery:index' %}" class="feature-card feature-card--gallery">
+        <div class="feature-icon-wrap"><i class="fa-solid fa-images"></i></div>
+        <h3 class="feature-title">{% trans "Photo Gallery" %}</h3>
+        <p class="feature-desc">{% trans "Visual journey through Brahui landscapes, traditions, dress, and community life." %}</p>
+        <span class="feature-arrow"><i class="fa-solid fa-arrow-right"></i></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+{# ═══════════════════════════════════════════════════════
+   FEATURED DICTIONARY WORDS
+═══════════════════════════════════════════════════════ #}
+{% if featured_words %}
+<section class="section-pad section-alt">
+  <div class="container-xl">
+    <div class="section-header">
+      <span class="section-eyebrow">{% trans "Featured Words" %}</span>
+      <h2 class="section-title">{% trans "Learn Brahui Today" %}</h2>
+    </div>
+    <div class="word-cards-grid">
+      {% for word in featured_words %}
+        {% include "partials/word_card.html" with word=word %}
+      {% endfor %}
+    </div>
+    <div class="text-center mt-5">
+      <a href="{% url 'dictionary:index' %}" class="btn-portal-outline">
+        {% trans "View Full Dictionary" %} <i class="fa-solid fa-arrow-right ms-2"></i>
+      </a>
+    </div>
+  </div>
+</section>
+{% endif %}
+
+{# ═══════════════════════════════════════════════════════
+   FEATURED FOODS
+═══════════════════════════════════════════════════════ #}
+{% if featured_foods %}
+<section class="section-pad">
+  <div class="container-xl">
+    <div class="section-header">
+      <span class="section-eyebrow">{% trans "Traditional Cuisine" %}</span>
+      <h2 class="section-title">{% trans "Flavours of Brahui Land" %}</h2>
+    </div>
+    <div class="food-cards-grid">
+      {% for food in featured_foods %}
+        {% include "partials/food_card.html" with food=food %}
+      {% endfor %}
+    </div>
+    <div class="text-center mt-5">
+      <a href="{% url 'foods:index' %}" class="btn-portal-outline">
+        {% trans "All Traditional Foods" %} <i class="fa-solid fa-arrow-right ms-2"></i>
+      </a>
+    </div>
+  </div>
+</section>
+{% endif %}
+
+{# ═══════════════════════════════════════════════════════
+   PROVERB SPOTLIGHT
+═══════════════════════════════════════════════════════ #}
+{% if featured_proverb %}
+<section class="proverb-spotlight section-pad section-alt">
+  <div class="container-xl">
+    <div class="proverb-spotlight-inner">
+      <div class="proverb-ornament"><i class="fa-solid fa-quote-left"></i></div>
+      <p class="proverb-brahui">{{ featured_proverb.brahui }}</p>
+      <p class="proverb-english">{{ featured_proverb.english }}</p>
+      <p class="proverb-urdu">{{ featured_proverb.urdu }}</p>
+      {% if featured_proverb.meaning %}
+        <p class="proverb-meaning">{{ featured_proverb.meaning }}</p>
+      {% endif %}
+      <a href="{% url 'stories:proverbs' %}" class="btn-portal-ghost mt-4">
+        {% trans "More Proverbs" %}
+      </a>
+    </div>
+  </div>
+</section>
+{% endif %}
+
+{# ═══════════════════════════════════════════════════════
+   LATEST BLOG POSTS
+═══════════════════════════════════════════════════════ #}
+{% if latest_posts %}
+<section class="section-pad">
+  <div class="container-xl">
+    <div class="section-header">
+      <span class="section-eyebrow">{% trans "Latest Articles" %}</span>
+      <h2 class="section-title">{% trans "From the Blog" %}</h2>
+    </div>
+    <div class="blog-cards-grid">
+      {% for post in latest_posts %}
+        {% include "partials/blog_card.html" with post=post %}
+      {% endfor %}
+    </div>
+    <div class="text-center mt-5">
+      <a href="{% url 'blog:index' %}" class="btn-portal-outline">
+        {% trans "All Articles" %} <i class="fa-solid fa-arrow-right ms-2"></i>
+      </a>
+    </div>
+  </div>
+</section>
+{% endif %}
+
+{# ═══════════════════════════════════════════════════════
+   WHY PRESERVE BRAHUI — CTA SECTION
+═══════════════════════════════════════════════════════ #}
+<section class="why-section section-pad section-dark">
+  <div class="container-xl">
+    <div class="why-inner">
+      <div class="why-text">
+        <span class="section-eyebrow light">{% trans "Our Mission" %}</span>
+        <h2 class="section-title light">{% trans "Why Preserve the Brahui Language?" %}</h2>
+        <p class="why-para">
+          {% trans "Brahui is one of the oldest surviving Dravidian languages, spoken by millions in Balochistan. As modernisation accelerates, many indigenous languages face extinction. Every word we save is a thread in the fabric of human civilisation." %}
+        </p>
+        <div class="why-points">
+          <div class="why-point">
+            <i class="fa-solid fa-circle-check"></i>
+            <span>{% trans "Brahui is a Dravidian language — geographically isolated from its family by thousands of kilometres." %}</span>
+          </div>
+          <div class="why-point">
+            <i class="fa-solid fa-circle-check"></i>
+            <span>{% trans "It links the ancient Indus Valley civilisation to modern-day Balochistan." %}</span>
+          </div>
+          <div class="why-point">
+            <i class="fa-solid fa-circle-check"></i>
+            <span>{% trans "Language preservation is cultural survival." %}</span>
+          </div>
+        </div>
+        <a href="{% url 'pages:about' %}" class="btn-hero-primary mt-4">
+          {% trans "Learn More About Our Mission" %}
+        </a>
+      </div>
+      <div class="why-visual">
+        <div class="why-card-stack">
+          <div class="why-floating-card">
+            <div class="wfc-label">{% trans "Dravidian Language" %}</div>
+            <div class="wfc-value">{% trans "Ancient Lineage" %}</div>
+          </div>
+          <div class="why-floating-card wfc-offset">
+            <div class="wfc-label">{% trans "Active Speakers" %}</div>
+            <div class="wfc-value">2.5M+</div>
+          </div>
+          <div class="why-floating-card wfc-offset-2">
+            <div class="wfc-label">{% trans "Region" %}</div>
+            <div class="wfc-value">{% trans "Balochistan" %}</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

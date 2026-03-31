@@ -1,0 +1,122 @@
+{% load i18n %}
+{% load static %}
+
+<footer class="portal-footer">
+
+  {# ── Newsletter Strip ────────────────────────────── #}
+  <div class="footer-newsletter-strip">
+    <div class="container-xl">
+      <div class="newsletter-inner">
+        <div class="newsletter-text">
+          <h4 class="newsletter-title">{% trans "Stay Connected with Brahui Culture" %}</h4>
+          <p class="newsletter-sub">{% trans "Get weekly words, stories and cultural updates in your inbox." %}</p>
+        </div>
+        <form action="{% url 'core:newsletter_subscribe' %}" method="post" class="newsletter-form">
+          {% csrf_token %}
+          <div class="newsletter-input-group">
+            <input type="email" name="email" class="newsletter-input"
+                   placeholder="{% trans 'Your email address' %}" required>
+            <button type="submit" class="newsletter-btn">
+              {% trans "Subscribe" %} <i class="fa-solid fa-arrow-right ms-2"></i>
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  {# ── Main Footer Body ────────────────────────────── #}
+  <div class="footer-body">
+    <div class="container-xl">
+      <div class="row g-5">
+
+        {# Brand Column #}
+        <div class="col-lg-4">
+          <div class="footer-brand">
+            <a href="{% url 'core:home' %}" class="footer-logo">
+              <span class="footer-logo-brahui">بَرَاہوی</span>
+              <span class="footer-logo-latin">PORTAL</span>
+            </a>
+            <p class="footer-tagline">
+              {% trans "A digital home for the Brahui language, culture, and heritage — built with love for future generations." %}
+            </p>
+            <div class="footer-socials">
+              {% if site_settings %}
+                {% if site_settings.facebook  %}<a href="{{ site_settings.facebook  }}" class="social-link" target="_blank" rel="noopener"><i class="fa-brands fa-facebook-f"></i></a>{% endif %}
+                {% if site_settings.twitter   %}<a href="{{ site_settings.twitter   }}" class="social-link" target="_blank" rel="noopener"><i class="fa-brands fa-x-twitter"></i></a>{% endif %}
+                {% if site_settings.youtube   %}<a href="{{ site_settings.youtube   }}" class="social-link" target="_blank" rel="noopener"><i class="fa-brands fa-youtube"></i></a>{% endif %}
+                {% if site_settings.instagram %}<a href="{{ site_settings.instagram }}" class="social-link" target="_blank" rel="noopener"><i class="fa-brands fa-instagram"></i></a>{% endif %}
+              {% endif %}
+            </div>
+          </div>
+        </div>
+
+        {# Quick Links #}
+        <div class="col-6 col-lg-2">
+          <h6 class="footer-heading">{% trans "Explore" %}</h6>
+          <ul class="footer-links">
+            <li><a href="{% url 'dictionary:index' %}">{% trans "Dictionary" %}</a></li>
+            <li><a href="{% url 'dictionary:alphabet' %}">{% trans "Alphabet" %}</a></li>
+            <li><a href="{% url 'dictionary:phrases' %}">{% trans "Phrases" %}</a></li>
+            <li><a href="{% url 'culture:index' %}">{% trans "Culture" %}</a></li>
+            <li><a href="{% url 'gallery:index' %}">{% trans "Gallery" %}</a></li>
+          </ul>
+        </div>
+
+        <div class="col-6 col-lg-2">
+          <h6 class="footer-heading">{% trans "Content" %}</h6>
+          <ul class="footer-links">
+            <li><a href="{% url 'foods:index' %}">{% trans "Traditional Foods" %}</a></li>
+            <li><a href="{% url 'stories:index' %}">{% trans "Stories" %}</a></li>
+            <li><a href="{% url 'stories:proverbs' %}">{% trans "Proverbs" %}</a></li>
+            <li><a href="{% url 'blog:index' %}">{% trans "Blog" %}</a></li>
+          </ul>
+        </div>
+
+        <div class="col-6 col-lg-2">
+          <h6 class="footer-heading">{% trans "Site" %}</h6>
+          <ul class="footer-links">
+            <li><a href="{% url 'pages:about' %}">{% trans "About Us" %}</a></li>
+            <li><a href="{% url 'contact:index' %}">{% trans "Contact" %}</a></li>
+            <li><a href="{% url 'pages:faq' %}">{% trans "FAQ" %}</a></li>
+            <li><a href="{% url 'pages:privacy' %}">{% trans "Privacy Policy" %}</a></li>
+            <li><a href="{% url 'pages:terms' %}">{% trans "Terms" %}</a></li>
+          </ul>
+        </div>
+
+        {# Contact Info #}
+        <div class="col-6 col-lg-2">
+          <h6 class="footer-heading">{% trans "Contact" %}</h6>
+          {% if site_settings and site_settings.contact_email %}
+            <a href="mailto:{{ site_settings.contact_email }}" class="footer-contact-link">
+              <i class="fa-solid fa-envelope me-2"></i>{{ site_settings.contact_email }}
+            </a>
+          {% endif %}
+          <div class="footer-lang-note mt-3">
+            <span class="badge-lang">EN</span>
+            <span class="badge-lang">اردو</span>
+            <span class="badge-lang">براہوی</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  {# ── Footer Bottom ───────────────────────────────── #}
+  <div class="footer-bottom">
+    <div class="container-xl">
+      <div class="footer-bottom-inner">
+        <p class="footer-copy">
+          © {% now "Y" %} {% if site_settings %}{{ site_settings.site_name }}{% else %}Brahui Portal{% endif %}.
+          {% trans "All rights reserved." %}
+        </p>
+        <p class="footer-made">
+          <i class="fa-solid fa-heart text-danger me-1"></i>
+          {% trans "Made with love for the Brahui people." %}
+        </p>
+      </div>
+    </div>
+  </div>
+
+</footer>

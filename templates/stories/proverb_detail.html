@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Proverb" %}{% endblock %}
+{% block content %}
+<section class="proverb-spotlight section-pad">
+<div class="container-xl"><div class="proverb-spotlight-inner">
+  <div class="proverb-ornament"><i class="fa-solid fa-quote-left"></i></div>
+  <p class="proverb-brahui">{{ proverb.brahui }}</p>
+  <p class="proverb-english">{{ proverb.english }}</p>
+  <p class="proverb-urdu">{{ proverb.urdu }}</p>
+  {% if proverb.meaning %}<p class="proverb-meaning">{{ proverb.meaning }}</p>{% endif %}
+  <a href="{% url 'stories:proverbs' %}" class="btn-portal-ghost mt-4">{% trans "All Proverbs" %}</a>
+</div></div>
+</section>
+{% endblock %}
